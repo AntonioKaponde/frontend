@@ -1,0 +1,32 @@
+import { Box, Button, Card, Grid, Typography } from '@mui/material'
+import React from 'react'
+import CropSquareOutlinedIcon from '@mui/icons-material/CropSquareOutlined';
+import MoreHorizOutlinedIcon from '@mui/icons-material/MoreHorizOutlined';
+import Grafico from './Grafico';
+import FiscalCard from './FiscalCard';
+import TabelaDashboard from './TabelaDashboard';
+import Chart from './Grafico';
+
+export default function GraficosDashboard() {
+  return (
+    <div>
+      <Grid container spacing={2}>
+        <Card sx={{p:3,width:"60rem"}}>
+            <Grid>
+                <Typography sx={{fontWeight:"bold",fontSize:"1.6rem"}}>Imposto a Pagar VS Lucros Retidos</Typography>
+                <Typography sx={{fontSize: '1rem', color: '#64748b'}}>Comparação mensal do ano corrente(Em Kz)</Typography>
+            </Grid>
+            <Grid>
+                <Grafico />
+            </Grid>
+        </Card>
+        <Box>
+          <FiscalCard />
+        </Box>
+        <Box>
+          <TabelaDashboard />
+        </Box>
+      </Grid>
+    </div>
+  )
+}

@@ -1,0 +1,16 @@
+[
+    {
+        "imposto":"IVA a liquidar",
+        "valor":125000
+    },
+    {
+        "imposto":"IRT retido",
+        "valor":65000
+        
+    },
+    {
+        "imposto":"imposto de selo",
+        "valor":80000
+    }
+
+]

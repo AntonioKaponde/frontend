@@ -1,0 +1,41 @@
+import React from "react"
+import {Routes, Route, BrowserRouter} from "react-router-dom"
+import Dashboard from "./pages/Dashboard"
+import Faturacao from "./pages/Faturacao"
+import Inventário from "./pages/Inventario"
+import Clientes from "./pages/Clientes"
+import Fornecedores from "./pages/Fornecedores"
+import Ficheiro from "./pages/Ficheiro"
+import Relatorio from "./pages/Relatorio"
+import Configuracoes from "./pages/Configuracoes"
+import NovoFornecedor from "./components/NovoFornecedor"
+import NovoCliente from "./components/NovoCliente"
+import Vendas from "./components/Vendas"
+import NovoArtigo from "./components/NovoArtigo"
+
+function App() {
+ 
+  return (
+    <div style={{background:"#F4F7F9"}}>
+      <BrowserRouter>
+        <Routes>
+          <Route  path="/"  element = {<Dashboard />}></Route>
+          <Route  path="/faturacao" element = {<Faturacao />}></Route>
+          <Route  path="/inventario" element = {<Inventário />}></Route>
+          <Route  path="/clientes" element = {<Clientes />}></Route>
+          <Route  path="/fornecedores" element = {<Fornecedores />}></Route>
+          <Route  path="/ficheiro" element = {<Ficheiro/>}></Route>
+          <Route  path="/relatorio" element = {<Relatorio />}></Route>
+          <Route  path="/configuracoes" element = {<Configuracoes />}></Route>
+          <Route  path="/venda" element = {<Vendas />}></Route>
+          <Route  path="/novoFornecedor" element = {<NovoFornecedor/>}></Route>
+          <Route  path="/novoCliente" element = {<NovoCliente />}></Route>
+           <Route  path="/novoArtigo" element = {<NovoArtigo />}></Route>
+        </Routes>
+      
+      </BrowserRouter>
+    </div>
+  )
+}
+
+export default App
