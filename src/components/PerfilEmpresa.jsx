@@ -26,7 +26,7 @@ export default function PerfilEmpresa() {
       <Grid container spacing={2}>
         <Card sx={{ p: 4, width: "60em", ml: 10 }}>
           <Box>
-            <Typography sx={{ fontWeight: "bold", mb: 2, fontSize: 20 }}>
+            <Typography variant="subtitle" sx={{ fontWeight: 800, color: '#111' }}>
               Perfil da Empresa
             </Typography>
           </Box>
@@ -59,9 +59,9 @@ export default function PerfilEmpresa() {
           </Box>
           <Grid sx={{ alignItems: "center" }}>
             <FormControl sx={{ width: "56rem", p: 3 }}>
-              <label>
+              <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>
                 Nome da Empresa<span style={{ color: "red" }}>*</span>
-              </label>
+              </Typography>
               <input
                 type="text"
                 placeholder="AngoFatura,Lda"
@@ -69,10 +69,10 @@ export default function PerfilEmpresa() {
               />
             </FormControl>
             <FormControl sx={{ width: "28rem", p: 3 }}>
-              <label>
+              <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>
                 NIF(Número de identificação Fiscal)
                 <span style={{ color: "red" }}>*</span>
-              </label>
+              </Typography>
               <input
                 type="number"
                 placeholder="5417283921"
@@ -80,9 +80,9 @@ export default function PerfilEmpresa() {
               />
             </FormControl>
             <FormControl sx={{ width: "28rem", p: 3 }}>
-              <label>
+              <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>
                 Capital social(Kz)<span style={{ color: "red" }}>*</span>
-              </label>
+              </Typography>
               <input
                 type="number"
                 placeholder="10.000.000.000"
@@ -90,9 +90,9 @@ export default function PerfilEmpresa() {
               />
             </FormControl>
             <FormControl sx={{ width: "28rem", p: 3 }}>
-              <label>
+              <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>
                 Telefone<span style={{ color: "red" }}>*</span>
-              </label>
+              </Typography>
               <input
                 type="number"
                 placeholder="+244 923 000 000"
@@ -100,18 +100,18 @@ export default function PerfilEmpresa() {
               />
             </FormControl>
             <FormControl sx={{ width: "28rem", p: 3 }}>
-              <label>
+              <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>
                 E-mail de Conta<span style={{ color: "red" }}>*</span>
-              </label>
+              </Typography>
               <input
                 placeholder="geral@angofatura.co.ao"
                 style={{ height: "50px", padding: 10, fontSize: 15,marginTop:5 }}
               />
             </FormControl>
             <FormControl sx={{ width: "56rem", p: 3 }}>
-              <label>
+              <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>
                 Endereço Sede<span style={{ color: "red" }}>*</span>
-              </label>
+              </Typography>
               <input
                 placeholder="Rua da Missão, nº14,2ºAndar,Luanda"
                 style={{ height: "50px", padding: 10, fontSize: 15,marginTop:5 }}

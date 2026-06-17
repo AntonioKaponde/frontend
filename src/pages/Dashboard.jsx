@@ -15,11 +15,11 @@ export default function Dashboard() {
             <Grid container spacing={2}>
               <Card sx={{bgcolor:"#0B6E4F",display:"flex",justifyContent:"space-between",p:3,width:"83rem",alignItems:"center"}}>
                 <Grid>
-                  <Typography sx={{color:"#fff",fontSize:"1.5em",fontWeight:"bold"}}>Obrigações Fiscais em dia</Typography>
+                  <Typography variant="h6" sx={{ fontWeight: 800, color: '#111' }}>Obrigações Fiscais em dia</Typography>
                   <Typography sx={{fontSize:"0.9em",color:"#ffffff88"}}>O seu ficheiro SAF-T (AO) referente ao mês passado está pronto para ser submetido.</Typography>
                 </Grid>
                 <Grid>
-                  <Button variant='outlined' sx={{bgcolor:"#fff",color:"black"}}><UploadFileOutlinedIcon/>Gerar SAF-T (Angola)</Button>
+                  <Button variant='outlined' sx={{bgcolor:"#fff",color:"black", borderRadius: 2, textTransform: 'none', fontWeight: 600, px: 2.5, boxShadow: 'none'}}><UploadFileOutlinedIcon/>Gerar SAF-T (Angola)</Button>
                 </Grid>
               </Card>
             </Grid>

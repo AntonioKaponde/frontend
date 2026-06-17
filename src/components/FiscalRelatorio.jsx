@@ -1,34 +1,58 @@
-import { Box, Card, Grid, Typography } from '@mui/material'
-import React from 'react'
+import { Box, Card, CircularProgress, Grid, Typography } from '@mui/material'
+import React, { useEffect, useState } from 'react'
 import DoughnutRelatorio from './DoughnutRelatorio'
-import CropSquareOutlinedIcon from '@mui/icons-material/CropSquareOutlined';
+import { dashboardApi } from '../api';
+import { ANO_REFERENCIA } from '../utils/formatters';
 
 export default function FiscalRelatorio() {
+  const [valores, setValores] = useState(null);
+  const [percentagens, setPercentagens] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    dashboardApi.indicadores(ANO_REFERENCIA).then((data) => {
+      const iva = Number(data.ivaAPagar);
+      const total = Number(data.totalImpostos);
+      const irt = Math.max(total - iva, 0);
+      const pct = (v) => (total > 0 ? Math.round((v / total) * 100) : 0);
+      setValores([iva, irt, 0]);
+      setPercentagens({ iva: pct(iva), irt: pct(irt), selo: 0 });
+    }).finally(() => setLoading(false));
+  }, []);
+
   return (
     <div>
       <Grid container spacing={2}>
         <Grid>
-            <Card sx={{height:"40rem"}}>
-               <Box sx={{p:3}}>
-                 <Typography sx={{fontWeight:"bold",fontSize:"1.4rem"}}>Distribuição Fiscal</Typography>
-                <Typography sx={{ fontSize: '1rem', color: '#64748b' }}>Composição do total a pagar</Typography>
-               </Box>
-               <Box sx={{p:5}}>
-                <DoughnutRelatorio/>
-               </Box>
-               <Box sx={{display:"flex"}}>
-                <Grid sx={{p:3,display:"flex",flexDirection:"column",gap:2}}>
-                    <Typography>IVA (14%)</Typography>
-                    <Typography>IRT Retido</Typography>
-                    <Typography>Imposto de Selo</Typography>
+          <Card sx={{ height: "40rem" }}>
+            <Box sx={{ p: 3 }}>
+              <Typography variant="h6" sx={{ fontWeight: 800, color: '#111' }}>Distribuição Fiscal</Typography>
+              <Typography variant="caption" color="textSecondary">Composição do total a pagar ({ANO_REFERENCIA})</Typography>
+            </Box>
+            <Box sx={{ p: 5 }}>
+              {loading ? (
+                <Box display="flex" justifyContent="center">
+                  <CircularProgress sx={{ color: '#0B6E4F' }} />
+                </Box>
+              ) : (
+                <DoughnutRelatorio valores={valores} />
+              )}
+            </Box>
+            {percentagens && (
+              <Box sx={{ display: "flex" }}>
+                <Grid sx={{ p: 3, display: "flex", flexDirection: "column", gap: 2 }}>
+                  <Typography>IVA (14%)</Typography>
+                  <Typography>IRT Retido</Typography>
+                  <Typography>Imposto de Selo</Typography>
                 </Grid>
-                <Grid sx={{p:3,display:"flex",flexDirection:"column",gap:2,ml:15}}>
-                    <Typography>70%</Typography>
-                    <Typography>25%</Typography>
-                    <Typography>5%</Typography>
+                <Grid sx={{ p: 3, display: "flex", flexDirection: "column", gap: 2, ml: 15 }}>
+                  <Typography>{percentagens.iva}%</Typography>
+                  <Typography>{percentagens.irt}%</Typography>
+                  <Typography>{percentagens.selo}%</Typography>
                 </Grid>
-               </Box>
-            </Card>
+              </Box>
+            )}
+          </Card>
         </Grid>
       </Grid>
     </div>

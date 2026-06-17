@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Box,
   Card,
@@ -47,53 +47,9 @@ import InputBase from "@mui/material/InputBase";
 import SearchIcon from "@mui/icons-material/Search";
 import TabelaCliente from "./TabelaClientes";
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
-const rows = [
-  {
-    cliente: "Construtora Nacional, Lda",
-    nif: "5098765432",
-    telefone: "9418648914",
-    email: "contabilidade@construtora.co.ao",
-    saldo: "400.000,00kz",
-    empresa: "C-000925*Empresa",
-    estado: "Inativo",
-  },
-  {
-    cliente: "Maria Fernanda Costa",
-    nif: "5047837432",
-    telefone: "9417202914",
-    email: "micosta98@gmail.com",
-    saldo: "0,00",
-    empresa: "C-000565*Particular",
-    estado: "Activo",
-  },
-  {
-    cliente: "Serviços Angolanos SA",
-    nif: "5098791032",
-    telefone: "941862914",
-    email: "geral@serviço.ao.com",
-    saldo: "120.000,00kz",
-    empresa: "C-000125*Empresa",
-    estado: "Activo",
-  },
-   {
-    cliente: "Serviços Angolanos SA",
-    nif: "5098791032",
-    telefone: "941862914",
-    email: "geral@serviço.ao.com",
-    saldo: "120.000,00kz",
-    empresa: "C-000125*Empresa",
-    estado: "Activo",
-  },
-   {
-    cliente: "Serviços Angolanos SA",
-    nif: "5098791032",
-    telefone: "941862914",
-    email: "geral@serviço.ao.com",
-    saldo: "120.000,00kz",
-    empresa: "C-000125*Empresa",
-    estado: "Activo",
-  },
-];
+import CircularProgress from "@mui/material/CircularProgress";
+import { clientesApi } from "../api";
+import { formatKzSemPrefixo, labelEstadoCliente } from "../utils/formatters";
 
 function getStatusColor(status) {
   switch (status) {
@@ -107,6 +63,27 @@ function getStatusColor(status) {
 }
 
 export default function TabelaClientes() {
+  const [clientes, setClientes] = useState([]);
+  const [pesquisa, setPesquisa] = useState("");
+  const [loading, setLoading] = useState(true);
+
+  const carregar = (termo = "") => {
+    setLoading(true);
+    clientesApi
+      .listar(termo)
+      .then(setClientes)
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    carregar();
+  }, []);
+
+  const handlePesquisa = (e) => {
+    e.preventDefault();
+    carregar(pesquisa);
+  };
+
   return (
     <Box
       sx={{
@@ -130,6 +107,7 @@ export default function TabelaClientes() {
                 >
                   <Paper
                     component="form"
+                    onSubmit={handlePesquisa}
                     sx={{
                       display: "flex",
                       alignItems: "center",
@@ -142,8 +120,10 @@ export default function TabelaClientes() {
                       <SearchIcon />
                     </IconButton>
                     <InputBase
-                      sx={{ ml: 1, flex: 1 }}
+                      sx={{ ml: 1, flex: 1}}
                       placeholder="Pesquisar por Nome,NIF,Email..."
+                      value={pesquisa}
+                      onChange={(e) => setPesquisa(e.target.value)}
                     />
                     <IconButton
                       type="button"
@@ -162,7 +142,7 @@ export default function TabelaClientes() {
                       background: "#F4F7F9",
                       color: "black",
                       border: " 1px solid #262a2c1e",
-                      height: "30px",
+                      height: "30px",textTransform: 'none'
                     }}
                   >
                     {" "}
@@ -182,16 +162,16 @@ export default function TabelaClientes() {
                     justifyContent:"space-between"
                   }}
                 >
-                  <Button variant="text" sx={{ color: "black" }}>
+                  <Button variant="text" sx={{ color: "black" ,textTransform: 'none'}}>
                     Todos Clientes
                   </Button>
-                  <Button variant="text" sx={{ color: "black" }}>
+                  <Button variant="text" sx={{ color: "black" ,textTransform: 'none'}}>
                     Empresas (B2B)
                   </Button>
-                  <Button variant="text" sx={{ color: "black" }}>
+                  <Button variant="text" sx={{ color: "black" ,textTransform: 'none'}}>
                     Particulares(B2C)
                   </Button>
-                  <Button variant="text" sx={{ color: "black" }}>
+                  <Button variant="text" sx={{ color: "black" ,textTransform: 'none'}}>
                     Com Dívida
                   </Button>
                 </CardContent>
@@ -225,15 +205,22 @@ export default function TabelaClientes() {
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {rows.map((row) => (
-                    <TableRow key={row.nif} hover>
+                  {loading ? (
+                    <TableRow>
+                      <TableCell colSpan={7} align="center" sx={{ py: 4 }}>
+                        <CircularProgress size={28} sx={{ color: '#0B6E4F' }} />
+                      </TableCell>
+                    </TableRow>
+                  ) : clientes.map((row) => {
+                    const estado = labelEstadoCliente(row.ativo);
+                    return (
+                    <TableRow key={row.id} hover>
                       <TableCell
                         sx={{ fontSize: "0.85rem", fontWeight: "500" }}
                       >
-                        {" "}
-                        <strong>{row.cliente}</strong>
+                        <strong>{row.nome}</strong>
                         <br />
-                        {row.empresa}
+                        {row.empresa || '-'}
                       </TableCell>
                       <TableCell sx={{ fontSize: "0.85rem", color: "#64748b" }}>
                         {row.nif}
@@ -245,7 +232,7 @@ export default function TabelaClientes() {
                         {row.email}
                       </TableCell>
                       <TableCell sx={{ fontSize: "0.85rem", color: "#64748b" }}>
-                        {row.saldo}
+                        {formatKzSemPrefixo(row.saldo)} kz
                       </TableCell>
                       <TableCell
                         sx={{
@@ -255,8 +242,8 @@ export default function TabelaClientes() {
                         }}
                       >
                         <Chip
-                          label={row.estado}
-                          color={getStatusColor(row.estado)}
+                          label={estado}
+                          color={getStatusColor(estado)}
                           size="small"
                         />
                       </TableCell>
@@ -265,7 +252,7 @@ export default function TabelaClientes() {
                           <IconButton size="small">
                             <EditOutlinedIcon sx={{ fontSize: 18 }} />
                           </IconButton>
-                          {row.nif === "nif" ? (
+                          {row.id === -1 ? (
                             <IconButton
                               size="small"
                               sx={{
@@ -283,7 +270,7 @@ export default function TabelaClientes() {
                         </Stack>
                       </TableCell>
                     </TableRow>
-                  ))}
+                  );})}
                 </TableBody>
               </Table>
             </TableContainer>
@@ -298,7 +285,7 @@ export default function TabelaClientes() {
               }}
             >
               <Typography variant="caption" color="textSecondary">
-                A mostrar 1 a 3 de 100 Clientes
+                A mostrar {clientes.length} cliente(s)
               </Typography>
               <Stack direction="row" spacing={1}>
                 <Button size="small" sx={{ textTransform: "none" }}>

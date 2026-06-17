@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Box,
   Tabs,
@@ -29,41 +29,9 @@ import PictureAsPdfIcon from "@mui/icons-material/PictureAsPdf";
 import AddIcon from "@mui/icons-material/Add";
 import SearchIcon from "@mui/icons-material/Search";
 import FilterAltOutlinedIcon from "@mui/icons-material/FilterAltOutlined";
-
-const rows = [
-  {
-    artigo: "Computador Portátil Pro 14",
-    categoria: "Equipamentos",
-    preco: "650.000,00",
-    imposto: "IVA 14%",
-    stock: "45 un.",
-    estado: "Em Stock",
-  },
-  {
-    artigo: "Impressora Laser Multifunções",
-    categoria: "Equipamento",
-    preco: "125.000,00",
-    imposto: "IVA 14%",
-    stock: "0 un.",
-    estado: "Sem Stock",
-  },
-  {
-    artigo: "Auriculares Wireless c/",
-    categoria: "Acessório",
-    preco: "45.500,00",
-    imposto: "IVA 14%",
-    stock: "5 un.",
-    estado: "Stock Baixo",
-  },
-  {
-    artigo: "Auriculares Wireless c/",
-    categoria: "Acessório",
-    preco: "45.500,00",
-    imposto: "IVA 14%",
-    stock: "5 un.",
-    estado: "Stock Baixo",
-  },
-];
+import CircularProgress from "@mui/material/CircularProgress";
+import { artigosApi } from "../api";
+import { formatKzSemPrefixo, labelEstadoArtigo } from "../utils/formatters";
 
 function getStatusColor(status) {
   switch (status) {
@@ -79,6 +47,27 @@ function getStatusColor(status) {
 }
 
 export default function TabelaInventario() {
+  const [artigos, setArtigos] = useState([]);
+  const [pesquisa, setPesquisa] = useState("");
+  const [loading, setLoading] = useState(true);
+
+  const carregar = (termo = "") => {
+    setLoading(true);
+    artigosApi
+      .listar(termo)
+      .then(setArtigos)
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    carregar();
+  }, []);
+
+  const handlePesquisa = (e) => {
+    e.preventDefault();
+    carregar(pesquisa);
+  };
+
   return (
     <Paper sx={{ margin: "2px 90px 0 0" }}>
       {/* Tabela */}
@@ -97,7 +86,7 @@ export default function TabelaInventario() {
               variant="text"
               sx={{
                 color: "black",
-                borderRadius: "10px",
+                borderRadius: "10px",textTransform:"none"
                 
               }}
             >
@@ -108,6 +97,7 @@ export default function TabelaInventario() {
               sx={{
                 color: "black",
                 borderRadius: "10px",
+                textTransform:"none"
                 
               }}
             >
@@ -118,7 +108,7 @@ export default function TabelaInventario() {
               sx={{
                 color: "black",
                 borderRadius: "10px",
-               
+               textTransform:"none"
               }}
             >
               Serviços
@@ -127,7 +117,7 @@ export default function TabelaInventario() {
               variant="text"
               sx={{
                 color: "black",
-                borderRadius: "10px",
+                borderRadius: "10px",textTransform:"none"
                 
               }}
             >
@@ -148,6 +138,7 @@ export default function TabelaInventario() {
           >
             <Paper
               component="form"
+              onSubmit={handlePesquisa}
               sx={{
                 display: "flex",
                 alignItems: "center",
@@ -162,6 +153,8 @@ export default function TabelaInventario() {
               <InputBase
                 sx={{ ml: 1, flex: 1 }}
                 placeholder="Pesquisar por Código,Nome..."
+                value={pesquisa}
+                onChange={(e) => setPesquisa(e.target.value)}
               />
               <IconButton
                 type="button"
@@ -180,7 +173,7 @@ export default function TabelaInventario() {
                 background: "#F4F7F9",
                 color: "black",
                 border: " 1px solid #262a2c1e",
-                height: "30px",
+                height: "30px",textTransform:"none"
               }}
             >
               {" "}
@@ -215,10 +208,18 @@ export default function TabelaInventario() {
           </TableRow>
         </TableHead>
         <TableBody>
-          {rows.map((row, index) => (
-            <TableRow key={index} hover>
+          {loading ? (
+            <TableRow>
+              <TableCell colSpan={7} align="center" sx={{ py: 4 }}>
+                <CircularProgress size={28} sx={{ color: '#0B6E4F' }} />
+              </TableCell>
+            </TableRow>
+          ) : artigos.map((row) => {
+            const estado = labelEstadoArtigo(row.estado);
+            return (
+            <TableRow key={row.id} hover>
               <TableCell sx={{ fontSize: "0.85rem", fontWeight: "500" }}>
-                <Avatar variant="square" sx={{fontSize:".90rem"}}>N</Avatar> {row.artigo}
+                <Avatar variant="square" sx={{fontSize:".90rem"}}>{row.nome.charAt(0)}</Avatar> {row.nome}
               </TableCell>
 
               <TableCell sx={{ fontSize: "0.85rem", color: "#64748b" }}>
@@ -226,25 +227,21 @@ export default function TabelaInventario() {
               </TableCell>
 
               <TableCell sx={{ fontSize: "0.85rem", color: "#64748b" }}>
-                <Box>
-                  <strong>{row.cliente}</strong>
-                  <br />
-                  {row.preco}
-                </Box>
+                {formatKzSemPrefixo(row.preco)}
               </TableCell>
 
               <TableCell sx={{ fontSize: "0.85rem", color: "#64748b" }}>
-                {row.imposto}
+                IVA {row.taxaIva}%
               </TableCell>
 
               <TableCell sx={{ fontSize: "0.85rem", color: "#64748b" }}>
-                {row.stock}
+                {row.stock} un.
               </TableCell>
 
               <TableCell sx={{ fontSize: "0.85rem", color: "#64748b" }}>
                 <Chip
-                  label={row.estado}
-                  color={getStatusColor(row.estado)}
+                  label={estado}
+                  color={getStatusColor(estado)}
                   size="small"
                 />
               </TableCell>
@@ -263,14 +260,14 @@ export default function TabelaInventario() {
                 </IconButton>
               </TableCell>
             </TableRow>
-          ))}
+          );})}
         </TableBody>
       </Table>
       <Table sx={{ height: "10px" }}>
               <TableRow sx={{ display: "flex", justifyContent: "space-between" }}>
                 <TableCell>
                   <Typography variant="caption" color="textSecondary">
-                    A mostrar 1 a 3 de 100 Artigos
+                    A mostrar {artigos.length} artigo(s)
                   </Typography>
                 </TableCell>
                 <TableCell sx={{ display: "flex", gap: 2, height: "60px" }}>

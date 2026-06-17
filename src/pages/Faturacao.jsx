@@ -18,7 +18,7 @@ import InputBase from "@mui/material/InputBase";
 import SearchIcon from "@mui/icons-material/Search";
 import TabelaFatura from "../components/TabelaFatura"
 import CardFatura from "../components/CardFatura"
-import { Link } from "@mui/material";
+import { Link } from "react-router-dom";
 
 
 export default function Faturacao() {
@@ -30,9 +30,9 @@ export default function Faturacao() {
         <Box component={"main"} sx={{ flexGrow: "1" , margin:"70px 0"}}>
           <Box component={"div"} sx={{ display: "flex", m: "30px 0"  }}>
             <Box sx={{}}>
-              <Typography variant="h4" fontWeight={"bold"}>Documentos Comerciais</Typography>
+              <Typography variant="h6" sx={{ fontWeight: 800, color: '#111' }}>Documentos Comerciais</Typography>
               <Typography variant="subTitle1">
-                <Typography>
+                <Typography variant="caption" color="textSecondary">
                   Faça a gestão de todas as faturas, recebibos e orçamentos do
                   seu negócio.
                 </Typography>
@@ -44,18 +44,18 @@ export default function Faturacao() {
               <Button
                 variant="contained"
                 startIcon={<PictureAsPdfIcon />}
-                sx={{ background: "#F7FAFC", color: "black",width:"215px",height:"40px" }}
+                sx={{ background: "#F7FAFC", color: "black",width:"215px",height:"40px",borderRadius: 2, textTransform: 'none', fontWeight: 600, px: 2.5, }}
               >
                 Exportar PDF
               </Button>
               <Button
+                component={Link}
+                to="/venda"
                 variant="contained"
                 startIcon={<AddIcon />}
-                sx={{ color: "#fff", background: "#0B6E4F",width:"215px",height:"40px"}}
+                sx={{ color: "#fff", background: "#0B6E4F", width: "215px", height: "40px", borderRadius: 2, textTransform: 'none', fontWeight: 600, px: 2.5, boxShadow: 'none', textDecoration: 'none' }}
               >
-                <Link underline="none" color="inherit" href="/venda">
-                                  Faturação
-                                </Link>
+                Nova Fatura
               </Button>
             </Box>
           </Box>

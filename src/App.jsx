@@ -12,6 +12,13 @@ import NovoFornecedor from "./components/NovoFornecedor"
 import NovoCliente from "./components/NovoCliente"
 import Vendas from "./components/Vendas"
 import NovoArtigo from "./components/NovoArtigo"
+import Login from "./Cadastro_Login/Login"
+import CadastroTeste from "./Cadastro_Login/Cadastro"
+import Cadastro from "./Cadastro_Login/Cadastro"
+import PapeisPermissoes from "./pages/PapeisPermissoes"
+import GestaoDeUsuarios from "./pages/GestaoDeUsuarios"
+import CriarUsuarios from "./components/CriarUsuarios"
+import CriarPapel from "./components/CriarPapel"
 
 function App() {
  
@@ -19,7 +26,9 @@ function App() {
     <div style={{background:"#F4F7F9"}}>
       <BrowserRouter>
         <Routes>
-          <Route  path="/"  element = {<Dashboard />}></Route>
+          <Route  path="/"  element = {<Login />}></Route>
+          <Route  path="/cadastro"  element = {<Cadastro />}></Route>
+          <Route  path="/dashboard"  element = {<Dashboard />}></Route>
           <Route  path="/faturacao" element = {<Faturacao />}></Route>
           <Route  path="/inventario" element = {<Inventário />}></Route>
           <Route  path="/clientes" element = {<Clientes />}></Route>
@@ -27,10 +36,14 @@ function App() {
           <Route  path="/ficheiro" element = {<Ficheiro/>}></Route>
           <Route  path="/relatorio" element = {<Relatorio />}></Route>
           <Route  path="/configuracoes" element = {<Configuracoes />}></Route>
-          <Route  path="/venda" element = {<Vendas />}></Route>
+           <Route  path="/gestaoUsuarios" element = {<GestaoDeUsuarios />} />
+           <Route  path="/permissoes" element = {<PapeisPermissoes />} />
+          <Route  path="/venda" element = {<Vendas />} />
           <Route  path="/novoFornecedor" element = {<NovoFornecedor/>}></Route>
           <Route  path="/novoCliente" element = {<NovoCliente />}></Route>
            <Route  path="/novoArtigo" element = {<NovoArtigo />}></Route>
+           <Route  path="/novoUsuario" element = {<CriarUsuarios />}></Route>
+           <Route  path="/novoPapel" element = {<CriarPapel />}></Route>
         </Routes>
       
       </BrowserRouter>

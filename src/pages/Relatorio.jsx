@@ -19,17 +19,17 @@ export default function Relatorio() {
           <Box component={"main"} sx={{margin:"90px 0"}}>
             <Box component={"div"} sx={{ display: "flex",m:"10px 0" }}>
             <Box sx={{ m: "20px 0 20px 0" }}>
-              <Typography variant="h4" fontWeight={"bold"}>
+              <Typography variant="h6" sx={{ fontWeight: 800, color: '#111' }}>
                 Imposto a Pagar vs. Lucros
               </Typography>
               <Typography variant="subTitle1">
-                <Typography>
+                <Typography variant="caption" color="textSecondary">
                  Análise a carga fiscal sobre o seu negócio,retenções na fonte e IVA a liquidar junto da AGT
                 </Typography>
               </Typography>
             </Box>
             <Box
-              sx={{p:"20px 10px", display: "flex", gap: 2,ml:18}}
+              sx={{p:"20px 10px", display: "flex", gap: 2,ml:36}}
             >
               <Button
                 variant="contained"
@@ -40,6 +40,7 @@ export default function Relatorio() {
                   width: "215px",
                   height: "40px",
                   marginLeft: "120px",
+                  borderRadius: 2, textTransform: 'none', fontWeight: 600, px: 2.5
                 }}
               >
                Imprimir
@@ -47,12 +48,8 @@ export default function Relatorio() {
               <Button
                 variant="contained"
                 startIcon={<PictureAsPdfIcon />}
-                sx={{
-                  color: "#fff",
-                  background: "#0B6E4F",
-                  width: "215px",
-                  height: "40px",
-                }}
+                variant="contained" sx={{ borderRadius: 2, width: "215px",
+                  height: "40px",textTransform: 'none', fontWeight: 600, px: 2.5, boxShadow: 'none', bgcolor: "#0B6E4F"}}
               >
                Exportar PDF
               </Button>
@@ -64,8 +61,8 @@ export default function Relatorio() {
             </Grid>
             <Grid sx={{display:"flex",gap:3}}>
              <Card sx={{p:3,width:"60rem"}}>
-              <Typography sx={{fontWeight:"bold",fontSize:"1.6rem"}}>Comparativo: Carga Fiscal vs Lucros Retidos</Typography>
-              <Typography sx={{ fontSize: '1rem', color: '#64748b' }}>Evolução dos últimos <span>6</span> meses [Valores em Mihões de Kz]</Typography>
+              <Typography variant="h6" sx={{ fontWeight: 800, color: '#111' }}>Comparativo: Carga Fiscal vs Lucros Retidos</Typography>
+              <Typography variant="caption" color="textSecondary">Evolução dos últimos <span>6</span> meses [Valores em Mihões de Kz]</Typography>
                <GraficoRelatorio />
              </Card>
              <Box>

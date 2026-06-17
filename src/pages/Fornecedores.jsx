@@ -17,11 +17,11 @@ export default function Fornecedores() {
         <Box component={"main"} sx={{ flexGrow: "1", margin: "70px 0" }}>
           <Box component={"div"} sx={{ display: "flex",m:"20px 0" }}>
             <Box >
-              <Typography variant="h4" fontWeight={"bold"}>
+              <Typography variant="h6" sx={{ fontWeight: 800, color: '#111' }}>
                 Fornecedor
               </Typography>
               <Typography variant="subTitle1">
-                <Typography>
+                <Typography variant="caption" color="textSecondary">
                   Gerencie todos os fornecedores da sua empresa.
                 </Typography>
               </Typography>
@@ -37,7 +37,7 @@ export default function Fornecedores() {
               <Button
                 variant="contained"
                 startIcon={<AddIcon />}
-                sx={{ color: "#fff", background: "#0B6E4F", height: "40px",p: "2px 10px", display: "flex",ml:101 }}
+                sx={{ color: "#fff", background: "#0B6E4F", height: "40px",p: "2px 10px", display: "flex",ml:115,borderRadius: 2, textTransform: 'none', fontWeight: 600, px: 2.5, boxShadow: 'none', }}
                 
               >
                 <Link underline="none" color="inherit" href="/novoFornecedor">

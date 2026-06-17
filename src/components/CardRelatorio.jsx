@@ -1,74 +1,65 @@
 import {
   Box,
-  Button,
   Card,
-  CardActions,
   CardContent,
+  CircularProgress,
   Typography,
 } from "@mui/material";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import PeopleAltOutlinedIcon from '@mui/icons-material/PeopleAltOutlined';
-import AccountBalanceWalletOutlinedIcon from '@mui/icons-material/AccountBalanceWalletOutlined';
-import PermIdentityOutlinedIcon from '@mui/icons-material/PermIdentityOutlined';
-import ReportGmailerrorredOutlinedIcon from '@mui/icons-material/ReportGmailerrorredOutlined';
 import AccountBalanceOutlinedIcon from '@mui/icons-material/AccountBalanceOutlined';
 import ApprovalOutlinedIcon from '@mui/icons-material/ApprovalOutlined';
 import TrendingUpOutlinedIcon from '@mui/icons-material/TrendingUpOutlined';
+import { dashboardApi } from "../api";
+import { ANO_REFERENCIA, formatKz } from "../utils/formatters";
+
 export default function CardRelatorio() {
+  const [indicadores, setIndicadores] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    dashboardApi
+      .indicadores(ANO_REFERENCIA)
+      .then(setIndicadores)
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) {
+    return (
+      <Box display="flex" justifyContent="center" p={4}>
+        <CircularProgress sx={{ color: '#0B6E4F' }} />
+      </Box>
+    );
+  }
+
+  const iva = Number(indicadores.ivaAPagar);
+  const totalImpostos = Number(indicadores.totalImpostos);
+  const irt = Math.max(totalImpostos - iva, 0);
+
+  const cards = [
+    { titulo: `IVA a Liquidar (${indicadores.taxaIvaAplicada}%)`, valor: formatKz(iva), icon: <AccountBalanceOutlinedIcon sx={{ fontSize: '2rem' }} /> },
+    { titulo: 'IRT Retido', valor: formatKz(irt), icon: <PeopleAltOutlinedIcon sx={{ fontSize: '2rem' }} /> },
+    { titulo: 'Imposto de Selo(1%)', valor: formatKz(0), icon: <ApprovalOutlinedIcon sx={{ fontSize: '2rem' }} /> },
+    { titulo: 'Lucros Retidos', valor: formatKz(indicadores.lucroRetido), icon: <TrendingUpOutlinedIcon sx={{ fontSize: '2rem' }} /> },
+  ];
+
   return (
     <div style={{ display: "flex", gap: 23 }}>
-      <Box>
-        <Card   sx={{ minWidth: 336,p:2 }}>
-          <CardContent>
-            <Box display={"flex"} justifyContent={"space-between"} > 
-              <Typography sx={{ fontSize: '1rem', color: '#64748b' }}>IVA a Liquidar(14%)</Typography>
-              <AccountBalanceOutlinedIcon sx={{ fontSize: '2rem'}}/>
-            </Box>
-            <Box >
-                <h2>Kz 1.250.000</h2>
-            </Box>
-          </CardContent>
-        </Card>
-      </Box>
-     <Box>
-        <Card   sx={{ minWidth: 336,p:2 }}>
-          <CardContent>
-            <Box display={"flex"} justifyContent={"space-between"} > 
-              <Typography sx={{ fontSize: '1rem', color: '#64748b' }}>IRT Retido</Typography>
-              <PeopleAltOutlinedIcon sx={{fontSize: '2rem'}}/>
-            </Box>
-            <Box >
-                <h2>Kz 450.000</h2>
-            </Box>
-          </CardContent>
-        </Card>
-      </Box>
-       <Box>
-        <Card  sx={{ minWidth: 336,p:2 }}>
-          <CardContent>
-            <Box display={"flex"} justifyContent={"space-between"} > 
-              <Typography sx={{ fontSize: '1rem', color: '#64748b' }}>Imposto de Selo(1%)</Typography>
-               <ApprovalOutlinedIcon sx={{fontSize: '2rem'}}/>
-            </Box>
-            <Box>
-                <h2>Kz 85.000</h2>
-            </Box>
-          </CardContent>
-        </Card>
-      </Box>
-       <Box>
-        <Card sx={{ minWidth: 341,p:2 }}>
-          <CardContent>
-            <Box display={"flex"} justifyContent={"space-between"} > 
-              <Typography sx={{ fontSize: '1rem', color: '#64748b' }}>Lucros Retidos</Typography>
-               <TrendingUpOutlinedIcon sx={{fontSize: '2rem'}}/>
-            </Box>
-            <Box >
-               <h2>Kz 12.785.000</h2>
-            </Box>
-          </CardContent>
-        </Card>
-      </Box>
+      {cards.map((card) => (
+        <Box key={card.titulo}>
+          <Card sx={{ minWidth: 336, p: 2 }}>
+            <CardContent>
+              <Box display="flex" justifyContent="space-between">
+                <Typography sx={{ fontSize: '1rem', color: '#64748b' }}>{card.titulo}</Typography>
+                {card.icon}
+              </Box>
+              <Box>
+                <h2>{card.valor}</h2>
+              </Box>
+            </CardContent>
+          </Card>
+        </Box>
+      ))}
     </div>
   );
 }

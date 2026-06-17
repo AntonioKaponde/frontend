@@ -17,12 +17,12 @@ export default function Inventário() {
         <Box component={"main"} sx={{ flexGrow: "1", margin:"70px 0" }}>
           <Box component={"div"} sx={{ display: "flex",m:"30px 0" }}>
             <Box sx={{ }}>
-              <Typography variant="h4" fontWeight={"bold"}>
+              <Typography variant="h6" sx={{ fontWeight: 800, color: '#111' }}>
                 Produtos e Serviços
               </Typography>
               <Typography variant="subTitle1">
-                <Typography>
-                  Faça a gestão de todas as faturas, recebibos e orçamentos do
+                <Typography variant="caption" color="textSecondary">
+                  Faça a gestão de todas as faturas, reibos e orçamentos do
                   seu negócio.
                 </Typography>
               </Typography>
@@ -38,6 +38,7 @@ export default function Inventário() {
                   color: "black",
                   width: "215px",
                   height: "40px",
+                  borderRadius: 2, textTransform: 'none', fontWeight: 600, px: 2.5
                 }}
               >
                 Exportar PDF
@@ -50,6 +51,7 @@ export default function Inventário() {
                   background: "#0B6E4F",
                   width: "215px",
                   height: "40px",
+                  borderRadius: 2, textTransform: 'none', fontWeight: 600, px: 2.5, boxShadow: 'none'
 
                 }}
               >

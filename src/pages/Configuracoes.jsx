@@ -15,8 +15,8 @@ export default function Configuracoes() {
           <Box component={"main"} sx={{margin:"90px 90px",display:"flex"}}>
            <Grid container spacing={2} sx={{display:"flex", flexDirection:"column"}}>
             <Grid sx={{ml:10}}>
-              <Typography sx={{fontWeight:"bold",fontSize:"1.8rem"}}>Definições Gerais</Typography>
-              <Typography sx={{ fontSize: '0.95rem', color: '#64748b' }}>Faça a gestão dos dados da sua empresa, configurações fiscais e parametrização fiscal</Typography>
+              <Typography variant="h6" sx={{ fontWeight: 800, color: '#111' }} >Definições Gerais</Typography>
+              <Typography variant="caption" color="textSecondary">Faça a gestão dos dados da sua empresa, configurações fiscais e parametrização fiscal</Typography>
             </Grid>
             {/**componentes da esquerda e direita  */}
             <Grid>

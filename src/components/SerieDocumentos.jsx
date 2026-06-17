@@ -21,17 +21,17 @@ export default function SerieDocumentos() {
        <Grid container spacing={2}>
               <Card sx={{ p: 4, width: "60em", ml: 10 }}>
                 <Box>
-                  <Typography sx={{ fontWeight: "bold", mb: 2, fontSize: 20 }}>
+                  <Typography variant="subtitle" sx={{ fontWeight: 800, color: '#111' }}>
                     Séries de Documentos
                   </Typography>
                 </Box>
                 <Divider />
                 <Grid sx={{ alignItems: "center" }}>
                   <FormControl sx={{ width: "28rem", p: 3 }}>
-                    <label>
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>
                      Ano Fiscal Activo
                       <span style={{ color: "red" }}>*</span>
-                    </label>
+                    </Typography>
                    <Select
                 defaultValue={"2025"}
                 sx={{ height: "50px", fontSize: 15, marginTop: 1 }}
@@ -46,9 +46,9 @@ export default function SerieDocumentos() {
               </Select>
                   </FormControl>
                   <FormControl sx={{ width: "28rem", p: 3 }}>
-                    <label>
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>
                       Série Padrão
-                    </label>
+                    </Typography>
                     <input
                       type="number"
                       placeholder="A"
@@ -56,9 +56,9 @@ export default function SerieDocumentos() {
                     />
                   </FormControl>
                   <FormControl sx={{ width: "28rem", p: 3 }}>
-                    <label>
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>
                       Prefixo de Faturas(FT)<span style={{ color: "red" }}>*</span>
-                    </label>
+                    </Typography>
                     <input
                       type="number"
                       placeholder="FT"
@@ -66,9 +66,9 @@ export default function SerieDocumentos() {
                     />
                   </FormControl>
                   <FormControl sx={{ width: "28rem", p: 3 }}>
-                    <label>
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>
                       Prefixo de Fatura-Recebo(FR)<span style={{ color: "red" }}>*</span>
-                    </label>
+                    </Typography>
                     <input
                       placeholder="FR"
                       style={{ height: "50px", padding: 10, fontSize: 15,marginTop:5 }}

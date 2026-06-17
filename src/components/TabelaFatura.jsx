@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Box,
   Tabs,
@@ -28,54 +28,9 @@ import SearchIcon from "@mui/icons-material/Search";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import DownloadIcon from "@mui/icons-material/Download";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-
-const rows = [
-  {
-    estado: "Pago",
-    documento: "FT 2024/1042",
-    cliente: "Angola Telecom S.A.",
-    nif: "5000345678",
-    emissao: "28 Nov 2024",
-    vencimento: "28 Dez 2024",
-    total: "1.612.500,00",
-  },
-  {
-    estado: "Pendente",
-    documento: "FT 2024/1041",
-    cliente: "Construtora Nacional",
-    nif: "5412345679",
-    emissao: "27 Nov 2024",
-    vencimento: "27 Dez 2024",
-    total: "969.000,00",
-  },
-  {
-    estado: "Vencido",
-    documento: "FT 2024/1025",
-    cliente: "Supermercados Luanda",
-    nif: "5098765432",
-    emissao: "15 Out 2024",
-    vencimento: "15 Nov 2024",
-    total: "450.000,00",
-  },
-  {
-    estado: "Pendente",
-    documento: "FT 2024/1025",
-    cliente: "Supermercados Luanda",
-    nif: "5098765432",
-    emissao: "15 Out 2024",
-    vencimento: "15 Nov 2024",
-    total: "450.000,00",
-  },
-  {
-    estado: "Pago",
-    documento: "FT 2024/1025",
-    cliente: "Supermercados Luanda",
-    nif: "5098765432",
-    emissao: "15 Out 2024",
-    vencimento: "15 Nov 2024",
-    total: "450.000,00",
-  },
-];
+import CircularProgress from "@mui/material/CircularProgress";
+import { faturasApi } from "../api";
+import { formatData, formatKzSemPrefixo, labelEstadoFatura } from "../utils/formatters";
 
 function getStatusColor(status) {
   switch (status) {
@@ -91,6 +46,16 @@ function getStatusColor(status) {
 }
 
 export default function FaturasTable() {
+  const [faturas, setFaturas] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    faturasApi
+      .listar()
+      .then(setFaturas)
+      .finally(() => setLoading(false));
+  }, []);
+
   return (
     <Paper sx={{ margin: "5px 90px 0 0" }}>
       {/* Tabela */}
@@ -107,31 +72,31 @@ export default function FaturasTable() {
           >
             <Button
               variant="text"
-              sx={{ color: "black",fontSize: "0.85rem", fontWeight: "500" }}
+              sx={{ color: "black",fontSize: "0.85rem", fontWeight: "500",textTransform: 'none' }}
             >
               Todos
             </Button>
             <Button
               variant="text"
-              sx={{ color: "black",fontSize: "0.85rem", fontWeight: "500" }}
+              sx={{ color: "black",fontSize: "0.85rem", fontWeight: "500",textTransform: 'none' }}
             >
               Faturas(FT)
             </Button>
             <Button
               variant="text"
-              sx={{ color: "black",fontSize: "0.85rem", fontWeight: "500" }}
+              sx={{ color: "black",fontSize: "0.85rem", fontWeight: "500",textTransform: 'none' }}
             >
               Faturas-Recebido(FR)
             </Button>
             <Button
               variant="text"
-              sx={{ color: "black",fontSize: "0.85rem", fontWeight: "500" }}
+              sx={{ color: "black",fontSize: "0.85rem", fontWeight: "500",textTransform: 'none' }}
             >
               Proformas(PP)
             </Button>
             <Button
               variant="text"
-              sx={{ color: "black",fontSize: "0.85rem", fontWeight: "500" }}
+              sx={{ color: "black",fontSize: "0.85rem", fontWeight: "500",textTransform: 'none' }}
             >
               Notas de Crédito(NC)
             </Button>
@@ -182,7 +147,7 @@ export default function FaturasTable() {
                 background: "#F4F7F9",
                 color: "black",
                 border: " 1px solid #262a2c1e",
-                height: "30px",fontSize: "0.85rem", fontWeight: "500"
+                height: "30px",fontSize: "0.85rem", fontWeight: "500",textTransform: 'none'
               }}
             >
               {" "}
@@ -217,12 +182,20 @@ export default function FaturasTable() {
           </TableRow>
         </TableHead>
         <TableBody>
-          {rows.map((row, index) => (
-            <TableRow key={index} hover>
+          {loading ? (
+            <TableRow>
+              <TableCell colSpan={7} align="center" sx={{ py: 4 }}>
+                <CircularProgress size={28} sx={{ color: '#0B6E4F' }} />
+              </TableCell>
+            </TableRow>
+          ) : faturas.map((row) => {
+            const estado = labelEstadoFatura(row.estado);
+            return (
+            <TableRow key={row.id} hover>
               <TableCell>
                 <Chip
-                  label={row.estado}
-                  color={getStatusColor(row.estado)}
+                  label={estado}
+                  color={getStatusColor(estado)}
                   size="small"
                   sx={{
                     color: "#fff",
@@ -233,7 +206,7 @@ export default function FaturasTable() {
               </TableCell>
 
               <TableCell sx={{ fontSize: "0.85rem", color: "#64748b" }}>
-                {row.documento}
+                {row.numero}
               </TableCell>
 
               <TableCell sx={{ fontSize: "0.85rem", fontWeight: "500" }}>
@@ -245,15 +218,15 @@ export default function FaturasTable() {
               </TableCell>
 
               <TableCell sx={{ fontSize: "0.85rem", color: "#64748b" }}>
-                {row.emissao}
+                {formatData(row.dataEmissao)}
               </TableCell>
 
               <TableCell sx={{ fontSize: "0.85rem", color: "#64748b" }}>
-                {row.vencimento}
+                {formatData(row.dataVencimento)}
               </TableCell>
 
               <TableCell sx={{ fontSize: "0.85rem", color: "#64748b" }}>
-                {row.total}
+                {formatKzSemPrefixo(row.total)}
               </TableCell>
 
               <TableCell sx={{ fontSize: "0.85rem", color: "#64748b" }}>
@@ -270,14 +243,14 @@ export default function FaturasTable() {
                 </IconButton>
               </TableCell>
             </TableRow>
-          ))}
+          );})}
         </TableBody>
       </Table>
       <Table sx={{ height: "10px" }}>
         <TableRow sx={{ display: "flex", justifyContent: "space-between" }}>
           <TableCell>
             <Typography variant="caption" color="textSecondary">
-              A mostrar 1 a 5 de 100 facturas
+              A mostrar {faturas.length} fatura(s)
             </Typography>
           </TableCell>
           <TableCell sx={{ display: "flex", gap: 2, height: "60px" }}>

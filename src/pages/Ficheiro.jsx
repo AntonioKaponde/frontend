@@ -20,7 +20,7 @@ export default function Ficheiro() {
                 Ficheiro SAF-T (AO)
               </Typography>
               <Typography variant="subTitle1">
-                <Typography>
+                <Typography variant="caption" color="textSecondary">
                   Geração do ficheiro normalizado de faturação exigido pela Administração Geral Tributária(AGT).
                 </Typography>
               </Typography>

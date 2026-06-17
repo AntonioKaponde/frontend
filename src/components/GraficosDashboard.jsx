@@ -13,8 +13,8 @@ export default function GraficosDashboard() {
       <Grid container spacing={2}>
         <Card sx={{p:3,width:"60rem"}}>
             <Grid>
-                <Typography sx={{fontWeight:"bold",fontSize:"1.6rem"}}>Imposto a Pagar VS Lucros Retidos</Typography>
-                <Typography sx={{fontSize: '1rem', color: '#64748b'}}>Comparação mensal do ano corrente(Em Kz)</Typography>
+                <Typography variant="h6" sx={{ fontWeight: 800, color: '#111' }}>Imposto a Pagar VS Lucros Retidos</Typography>
+                <Typography variant="caption" color="textSecondary">Comparação mensal do ano corrente(Em Kz)</Typography>
             </Grid>
             <Grid>
                 <Grafico />

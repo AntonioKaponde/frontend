@@ -1,72 +1,88 @@
 import {
   Box,
-  Button,
   Card,
-  CardActions,
   CardContent,
+  CircularProgress,
   Typography,
 } from "@mui/material";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import AccountBalanceWalletOutlinedIcon from '@mui/icons-material/AccountBalanceWalletOutlined';
 import CreditCardOutlinedIcon from '@mui/icons-material/CreditCardOutlined';
-import HighlightOffOutlinedIcon from '@mui/icons-material/HighlightOffOutlined';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import PaymentsOutlinedIcon from '@mui/icons-material/PaymentsOutlined';
+import { dashboardApi } from '../api';
+import { ANO_REFERENCIA, formatKz } from '../utils/formatters';
+
 export default function CardDashboard() {
+  const [indicadores, setIndicadores] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [erro, setErro] = useState(null);
+
+  useEffect(() => {
+    dashboardApi
+      .indicadores(ANO_REFERENCIA)
+      .then(setIndicadores)
+      .catch((e) => setErro(e.message))
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) {
+    return (
+      <Box display="flex" justifyContent="center" p={4}>
+        <CircularProgress sx={{ color: '#0B6E4F' }} />
+      </Box>
+    );
+  }
+
+  if (erro) {
+    return (
+      <Typography color="error" sx={{ p: 2 }}>
+        Não foi possível carregar os indicadores: {erro}
+      </Typography>
+    );
+  }
+
+  const cards = [
+    {
+      titulo: 'Faturação Bruta',
+      valor: formatKz(indicadores.faturacaoBruta),
+      icon: <DescriptionOutlinedIcon sx={{ fontSize: '2rem', color: '#64748b' }} />,
+    },
+    {
+      titulo: `IVA a Pagar (${indicadores.taxaIvaAplicada}%)`,
+      valor: formatKz(indicadores.ivaAPagar),
+      icon: <PaymentsOutlinedIcon sx={{ fontSize: '2rem', color: '#64748b' }} />,
+    },
+    {
+      titulo: 'Total Impostos',
+      valor: formatKz(indicadores.totalImpostos),
+      icon: <CreditCardOutlinedIcon sx={{ fontSize: '2rem', color: '#64748b' }} />,
+      cor: '#ff250d',
+    },
+    {
+      titulo: 'Lucro Retido',
+      valor: formatKz(indicadores.lucroRetido),
+      icon: <AccountBalanceWalletOutlinedIcon sx={{ fontSize: '2rem', color: '#64748b' }} />,
+    },
+  ];
+
   return (
     <div style={{ display: "flex", gap: 23 }}>
-      <Box>
-        <Card sx={{ minWidth: 336,p:2 }}>
-          <CardContent>
-            <Box display={"flex"} justifyContent={"space-between"} > 
-              <Typography sx={{ fontSize: '1rem', color: '#64748b' }}>Faturação Bruta </Typography>
-              <DescriptionOutlinedIcon sx={{ fontSize: '2rem', color: '#64748b' }}/>
-            </Box>
-            <Box >
-                <h2>Kz 18.450.000</h2>
-            </Box>
-          </CardContent>
-        </Card>
-      </Box>
-     <Box>
-        <Card sx={{ minWidth: 336,p:2 }}>
-          <CardContent>
-            <Box display={"flex"} justifyContent={"space-between"} > 
-              <Typography sx={{ fontSize: '1rem', color: '#64748b' }}>IVA a Pagar(14%)</Typography>
-              <PaymentsOutlinedIcon sx={{ fontSize: '2rem', color: '#64748b' }}/>
-            </Box>
-            <Box >
-                <h2>Kz 2.583.000</h2>
-            </Box>
-          </CardContent>
-        </Card>
-      </Box>
-       <Box>
-        <Card sx={{ minWidth: 336,p:2 }}>
-          <CardContent>
-            <Box display={"flex"} justifyContent={"space-between"} > 
-              <Typography sx={{ fontSize: '1rem', color: '#64748b' }}>Total Impostos</Typography>
-              <CreditCardOutlinedIcon sx={{ fontSize: '2rem', color: '#64748b' }}/>
-            </Box>
-            <Box sx={{color:"#ff250d"}}>
-                <h2>Kz 3.105.000</h2>
-            </Box>
-          </CardContent>
-        </Card>
-      </Box>
-       <Box>
-        <Card sx={{ minWidth: 336 ,p:2}}>
-          <CardContent>
-            <Box display={"flex"} justifyContent={"space-between"} > 
-              <Typography sx={{ fontSize: '1rem', color: '#64748b' }}>Lucro Retido</Typography>
-             <AccountBalanceWalletOutlinedIcon sx={{ fontSize: '2rem', color: '#64748b' }}/>
-            </Box>
-            <Box >
-               <h2>Kz 15.345.000</h2>
-            </Box>
-          </CardContent>
-        </Card>
-      </Box>
+      {cards.map((card) => (
+        <Box key={card.titulo}>
+          <Card sx={{ minWidth: 336, p: 2 }}>
+            <CardContent>
+              <Box display="flex" justifyContent="space-between">
+                <Typography sx={{ fontSize: '1rem', color: '#64748b' }}>{card.titulo}</Typography>
+                {card.icon}
+              </Box>
+              <Box sx={{ color: card.cor }}>
+                <h2>{card.valor}</h2>
+              </Box>
+            </CardContent>
+          </Card>
+        </Box>
+      ))}
     </div>
   );
 }

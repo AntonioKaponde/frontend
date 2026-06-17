@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Box,
   Tabs,
@@ -28,71 +28,9 @@ import FileDownloadOutlinedIcon from "@mui/icons-material/FileDownloadOutlined";
 import MoreVertOutlinedIcon from "@mui/icons-material/MoreVertOutlined";
 import CreateOutlinedIcon from "@mui/icons-material/CreateOutlined";
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
-const rows = [
-  {
-    cliente: "Construtora Nacional, Lda",
-    nif: "5098765432",
-    telefone: "9418648914",
-    email: "contabilidade@construtora.co.ao",
-
-    empresa: "C-000925*Empresa",
-    estado: "Inativo",
-  },
-  {
-    cliente: "Maria Fernanda Costa",
-    nif: "5047837432",
-    telefone: "9417202914",
-    email: "micosta98@gmail.com",
-
-    empresa: "C-000565*Particular",
-    estado: "Activo",
-  },
-  {
-    cliente: "Serviços Angolanos SA",
-    nif: "5098791032",
-    telefone: "941862914",
-    email: "geral@serviço.ao.com",
-
-    empresa: "C-000125*Empresa",
-    estado: "Activo",
-  },
-  {
-    cliente: "Serviços Angolanos SA",
-    nif: "5098791032",
-    telefone: "941862914",
-    email: "geral@serviço.ao.com",
-
-    empresa: "C-000125*Empresa",
-    estado: "Activo",
-  },
-   {
-    cliente: "Maria Fernanda Costa",
-    nif: "5047837432",
-    telefone: "9417202914",
-    email: "micosta98@gmail.com",
-
-    empresa: "C-000565*Particular",
-    estado: "Activo",
-  },
-  {
-    cliente: "Serviços Angolanos SA",
-    nif: "5098791032",
-    telefone: "941862914",
-    email: "geral@serviço.ao.com",
-
-    empresa: "C-000125*Empresa",
-    estado: "Activo",
-  },
-  {
-    cliente: "Serviços Angolanos SA",
-    nif: "5098791032",
-    telefone: "941862914",
-    email: "geral@serviço.ao.com",
-
-    empresa: "C-000125*Empresa",
-    estado: "Activo",
-  },
-];
+import CircularProgress from "@mui/material/CircularProgress";
+import { fornecedoresApi } from "../api";
+import { labelEstadoCliente } from "../utils/formatters";
 
 function getStatusColor(status) {
   switch (status) {
@@ -106,6 +44,16 @@ function getStatusColor(status) {
 }
 
 export default function TabelaCliente() {
+  const [fornecedores, setFornecedores] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fornecedoresApi
+      .listar()
+      .then(setFornecedores)
+      .finally(() => setLoading(false));
+  }, []);
+
   return (
     <Paper sx={{ margin: "2px 103px 0 0" }}>
       {/* Tabela */}
@@ -124,13 +72,13 @@ export default function TabelaCliente() {
             <Box sx={{ display: "flex", gap: 2 }}>
               <Button
                 variant="text"
-                sx={{ color: "black", background: "#e5f0f8" }}
+                sx={{ color: "black", background: "#e5f0f8" ,borderRadius: 2, textTransform: 'none', fontWeight: 600, px: 2.5, boxShadow: 'none'}}
               >
                 Todos Estados
               </Button>
               <Button
                 variant="text"
-                sx={{ color: "black", background: "#e5f0f8" }}
+                sx={{ color: "black", background: "#e5f0f8",borderRadius: 2, textTransform: 'none', fontWeight: 600, px: 2.5, boxShadow: 'none' }}
               >
                 <FilterAltOutlinedIcon />
                 Mais Filtros
@@ -138,7 +86,7 @@ export default function TabelaCliente() {
             </Box>
             <Button
               variant="text"
-              sx={{ color: "black", background: "#e5f0f8" }}
+              sx={{ color: "black", background: "#e5f0f8",borderRadius: 2, textTransform: 'none', fontWeight: 600, px: 2.5, boxShadow: 'none' }}
             >
               <FileDownloadOutlinedIcon />
               Exportar
@@ -166,12 +114,20 @@ export default function TabelaCliente() {
           </TableRow>
         </TableHead>
         <TableBody>
-          {rows.map((row, index) => (
-            <TableRow key={index} hover>
+          {loading ? (
+            <TableRow>
+              <TableCell colSpan={6} align="center" sx={{ py: 4 }}>
+                <CircularProgress size={28} sx={{ color: '#0B6E4F' }} />
+              </TableCell>
+            </TableRow>
+          ) : fornecedores.map((row) => {
+            const estado = labelEstadoCliente(row.ativo);
+            return (
+            <TableRow key={row.id} hover>
               <TableCell sx={{ fontSize: '0.85rem', fontWeight: '500' }}>
-                <strong>{row.cliente}</strong>
+                <strong>{row.nome}</strong>
                 <br />
-                {row.empresa}
+                {row.endereco || '-'}
               </TableCell>
 
               <TableCell sx={{ fontSize: "0.85rem", color: "#64748b" }}>
@@ -188,8 +144,8 @@ export default function TabelaCliente() {
 
               <TableCell>
                 <Chip
-                  label={row.estado}
-                  color={getStatusColor(row.estado)}
+                  label={estado}
+                  color={getStatusColor(estado)}
                   size="small"
                   sx={{
                     color: "#fff",
@@ -212,14 +168,14 @@ export default function TabelaCliente() {
                 </IconButton>
               </TableCell>
             </TableRow>
-          ))}
+          );})}
         </TableBody>
       </Table>
       <Table sx={{ height: "10px" }}>
         <TableRow sx={{ display: "flex", justifyContent: "space-between" }}>
           <TableCell>
             <Typography variant="caption" color="textSecondary">
-              A mostrar 1 a 7 de 100 clientes
+              A mostrar {fornecedores.length} fornecedor(es)
             </Typography>
           </TableCell>
           <TableCell sx={{ display: "flex", gap: 2, height: "60px" }}>

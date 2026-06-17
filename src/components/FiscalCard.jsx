@@ -1,16 +1,18 @@
-import React from 'react';
-import { 
-  Card, 
-  CardContent, 
-  Typography, 
-  Box, 
-  IconButton, 
-  LinearProgress, 
-  styled 
+import React, { useEffect, useState } from 'react';
+import {
+  Card,
+  CardContent,
+  Typography,
+  Box,
+  IconButton,
+  LinearProgress,
+  styled,
+  CircularProgress,
 } from '@mui/material';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
+import { dashboardApi } from '../api';
+import { ANO_REFERENCIA, formatKzSemPrefixo } from '../utils/formatters';
 
-// Estilização customizada para a barra de progresso
 const BorderLinearProgress = styled(LinearProgress)(({ theme, barcolor }) => ({
   height: 8,
   borderRadius: 5,
@@ -21,7 +23,7 @@ const BorderLinearProgress = styled(LinearProgress)(({ theme, barcolor }) => ({
   },
 }));
 
-const TaxRow = ({ label, value,totalPercentage, color }) => (
+const TaxRow = ({ label, value, totalPercentage, color }) => (
   <Box sx={{ mb: 3 }}>
     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
       <Box sx={{ display: 'flex', alignItems: 'center' }}>
@@ -42,39 +44,60 @@ const TaxRow = ({ label, value,totalPercentage, color }) => (
 );
 
 export default function FiscalCard() {
+  const [indicadores, setIndicadores] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    dashboardApi
+      .indicadores(ANO_REFERENCIA)
+      .then(setIndicadores)
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) {
+    return (
+      <Card sx={{ width: "22.3rem", p: 4, height: "38rem", display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <CircularProgress sx={{ color: '#0B6E4F' }} />
+      </Card>
+    );
+  }
+
+  const iva = Number(indicadores?.ivaAPagar ?? 0);
+  const total = Number(indicadores?.totalImpostos ?? 0);
+  const irt = Math.max(total - iva, 0);
+  const pct = (valor) => (total > 0 ? Math.round((valor / total) * 100) : 0);
+
   return (
-    <Card sx={{ width:"22.3rem", boxShadow: '0px 4px 20px rgba(0,0,0,0.05)', p: 2,height:"38rem" }}>
+    <Card sx={{ width: "22.3rem", boxShadow: '0px 4px 20px rgba(0,0,0,0.05)', p: 2, height: "38rem" }}>
       <CardContent>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4 }}>
           <Typography variant="h6" sx={{ fontSize: '1.1rem', fontWeight: 700, color: '#1e293b' }}>
-            Carga Fiscal (Novembro)
+            Carga Fiscal ({ANO_REFERENCIA})
           </Typography>
           <IconButton size="small" sx={{ bgcolor: '#f8fafc' }}>
             <MoreHorizIcon fontSize="small" />
           </IconButton>
         </Box>
 
-        <TaxRow 
-          label="IVA (14%)" 
-          value="2.583.000" 
-          totalPercentage={83} 
-          color="#ef4444" 
+        <TaxRow
+          label={`IVA (${indicadores?.taxaIvaAplicada ?? 14}%)`}
+          value={formatKzSemPrefixo(iva)}
+          totalPercentage={pct(iva)}
+          color="#ef4444"
+        />
 
-        />
-        
-        <TaxRow 
-          label="IRT Retido" 
-          value="337.500" 
-          totalPercentage={11} 
+        <TaxRow
+          label="IRT Retido"
+          value={formatKzSemPrefixo(irt)}
+          totalPercentage={pct(irt)}
           color="#f59e0b"
-          
         />
-        
-        <TaxRow 
-          label="Imposto de Selo (1%)" 
-          value="184.500" 
-          totalPercentage={6} 
-          color="#fbbf24" 
+
+        <TaxRow
+          label="Outros impostos"
+          value={formatKzSemPrefixo(0)}
+          totalPercentage={0}
+          color="#fbbf24"
         />
       </CardContent>
     </Card>

@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { fornecedoresApi } from '../api';
 import {
   Box,
   TextField,
@@ -25,7 +27,24 @@ import SideBar from './SideBar';
 import Clientes from '../pages/Clientes';
 
 const NovoFornecedor = () => {
-  
+  const navigate = useNavigate();
+  const [form, setForm] = useState({ nome: "", nif: "", email: "", telefone: "", endereco: "" });
+  const [erro, setErro] = useState("");
+  const [salvando, setSalvando] = useState(false);
+
+  const handleSalvar = async () => {
+    setErro("");
+    setSalvando(true);
+    try {
+      await fornecedoresApi.criar({ ...form, ativo: true });
+      navigate("/fornecedores");
+    } catch (e) {
+      setErro(e.message);
+    } finally {
+      setSalvando(false);
+    }
+  };
+
   return (
     <div>
       <NavBar />
@@ -43,15 +62,15 @@ const NovoFornecedor = () => {
           <Link underline="hover" color="inherit" href="/fornecedores">
             Fornecedores
           </Link>
-          <Typography color="text.primary">Novo Fornecedor</Typography>
+          <Typography color="text.primary" variant="h6" sx={{ fontWeight: 800, color: '#111' }}>Novo Fornecedor</Typography>
         </Breadcrumbs>
 
         {/* 2. Título e Subtítulo */}
         <Box sx={{ mb: 4 }}>
-          <Typography variant="h5" sx={{ fontWeight: 700, color: '#1e293b' }}>
+          <Typography variant="h6" sx={{ fontWeight: 800, color: '#111' }}>
             Adicionar Fornecedor
           </Typography>
-          <Typography variant="body2" sx={{ color: '#64748b', mt: 0.5 }}>
+          <Typography variant="caption" color="textSecondary" sx={{ color: '#64748b', mt: 0.5 }}>
             Preencha os dados do novo fornecedor para registro no sistema e SAF-T.
           </Typography>
         </Box>
@@ -63,15 +82,15 @@ const NovoFornecedor = () => {
           <SectionHeader icon={<DescriptionIcon />} title="Informações Gerais" />
           <Grid container spacing={3} sx={{ mb: 5 }}>
             <Grid item xs={12}>
-              <Label>Nome do Fornecedor/Empresa<span style={{color:"red"}}>*</span></Label>
-              <TextField fullWidth placeholder="Ex: João Manuel António" size="small" sx={{width:"20rem"}}/>
+              <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>Nome do Fornecedor/Empresa<span style={{color:"red"}}>*</span></Typography>
+              <TextField fullWidth value={form.nome} onChange={(e) => setForm({ ...form, nome: e.target.value })} placeholder="Ex: João Manuel António" size="small" sx={{width:"20rem"}}/>
             </Grid>
             <Grid item xs={12} md={6}>
-              <Label>NIF<span style={{color:"red"}}>*</span></Label>
-              <TextField type='number' fullWidth placeholder="Ex: 000000000LA000" size="small"sx={{width:"20rem"}} />
+              <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>NIF<span style={{color:"red"}}>*</span></Typography>
+              <TextField fullWidth value={form.nif} onChange={(e) => setForm({ ...form, nif: e.target.value })} placeholder="Ex: 000000000LA000" size="small" sx={{width:"20rem"}} />
             </Grid>
             <Grid item xs={12} md={6}>
-              <Label>Código Interno</Label>
+              <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>Código Interno</Typography>
               <TextField type='number' fullWidth placeholder="C-000257 (Gerado automaticamente)" size="small" disabled sx={{width:"20rem"}}/>
             </Grid>
           </Grid>
@@ -80,19 +99,19 @@ const NovoFornecedor = () => {
           <SectionHeader icon={<LocationOnIcon />} title="Contactos e Morada" />
           <Grid container spacing={3} sx={{ mb: 5 }}>
             <Grid item xs={12} md={6}>
-              <Label>Email<span style={{color:"red"}}>*</span></Label>
-              <TextField fullWidth placeholder="Ex: contacto@cliente.com" size="small" sx={{width:"14rem"}} />
+              <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>Email<span style={{color:"red"}}>*</span></Typography>
+              <TextField fullWidth value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="Ex: contacto@cliente.com" size="small" sx={{width:"14rem"}} />
             </Grid>
             <Grid item xs={12} md={6}>
-              <Label>Telefone / Telemóvel<span style={{color:"red"}}>*</span></Label>
-              <TextField type='number' fullWidth placeholder="Ex: +244 900 000 000" size="small" sx={{width:"14rem"}} />
+              <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>Telefone / Telemóvel<span style={{color:"red"}}>*</span></Typography>
+              <TextField fullWidth value={form.telefone} onChange={(e) => setForm({ ...form, telefone: e.target.value })} placeholder="Ex: +244 900 000 000" size="small" sx={{width:"14rem"}} />
             </Grid>
             <Grid item xs={12}>
-              <Label>Endereço Completa<span style={{color:"red"}}>*</span></Label>
-              <TextField fullWidth placeholder="Rua, Bairro, Edifício..." size="small" sx={{width:"14rem"}} />
+              <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>Endereço Completa<span style={{color:"red"}}>*</span></Typography>
+              <TextField fullWidth value={form.endereco} onChange={(e) => setForm({ ...form, endereco: e.target.value })} placeholder="Rua, Bairro, Edifício..." size="small" sx={{width:"14rem"}} />
             </Grid>
             <Grid item xs={12} md={6}>
-              <Label>Cidade / Província<span style={{color:"red"}}>*</span></Label>
+              <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>Cidade / Província<span style={{color:"red"}}>*</span></Typography>
               <TextField select fullWidth defaultValue="Luanda" size="small">
                 <MenuItem value="Luanda">Luanda</MenuItem>
                 <MenuItem value="cuanza norte">C.Norte</MenuItem>
@@ -111,7 +130,7 @@ const NovoFornecedor = () => {
               </TextField>
             </Grid>
             <Grid item xs={12} md={6}>
-              <Label>País<span style={{color:"red"}}>*</span></Label>
+              <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>País<span style={{color:"red"}}>*</span></Typography>
               <TextField select fullWidth defaultValue="Angola" size="small" sx={{width:"7.5rem"}} >
                 <MenuItem value="Angola">Angola</MenuItem>
                 <MenuItem value="portugal">Portugal</MenuItem>
@@ -126,7 +145,7 @@ const NovoFornecedor = () => {
           <SectionHeader icon={<AccountBalanceIcon />} title="Definições Financeiras e Outros" />
           <Grid container spacing={8} sx={{display:"flex",gap:2}}>
             <Grid item xs={12} md={6} sx={{width:"40%"}}>
-              <Label>Condições de Pagamento Padrão</Label>
+              <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>Condições de Pagamento Padrão</Typography>
               <TextField select fullWidth defaultValue="pronto" size="small" sx={{width:"30rem"}}>
                 <MenuItem value="pronto">Pronto pagamento</MenuItem>
                 <MenuItem value="prestacao">Prestações</MenuItem>
@@ -134,7 +153,7 @@ const NovoFornecedor = () => {
             </Grid>
           
             <Grid item xs={12} sx={{width:"40%"}}>
-              <label style={{marginLeft:"11rem",fontSize:"0.85rem"}}>Moeda Padrão</label>
+              <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }} style={{marginLeft:"11rem"}}>Moeda Padrão</Typography>
               <TextField select fullWidth defaultValue="kwanza" size="small" displayEmpty sx={{width:"26rem",ml:23}}>
                 <MenuItem value="kwanza" >AOA (Kwanza)</MenuItem>
                 <MenuItem value="dolar" >USD (Dollar)</MenuItem>
@@ -144,15 +163,16 @@ const NovoFornecedor = () => {
           </Grid>
           <Grid container spacing={3} sx={{marginTop:"10px"}}>
             <Grid item xs={12} sx={{width:"60vw"}}>
-              <Label>Observações Internas</Label>
+              <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>Observações Internas</Typography>
               <TextField fullWidth multiline rows={4} placeholder="Notas adicionais sobre o fornecedor..." />
             </Grid>
           </Grid>
+         {erro && <Typography color="error" sx={{ mt: 2 }}>{erro}</Typography>}
          <Box sx={{marginTop:"20px",display:"flex",justifyContent:"space-between"}}>
             <div></div>
             <div style={{display:"flex",gap:10,marginLeft:"2rem"}}>
-               <Button variant='' sx={{background:"#0B6E4F",color:"#fff"}}>Cancelar</Button>
-              <Button variant='' sx={{background:"#0B6E4F",color:"#fff"}}>Guardar</Button>
+               <Button onClick={() => navigate("/fornecedores")} variant="contained" sx={{ borderRadius: 2, textTransform: 'none', fontWeight: 600, px: 2.5, boxShadow: 'none', bgcolor: "#0B6E4F"}}>Cancelar</Button>
+              <Button onClick={handleSalvar} disabled={salvando} variant="contained" sx={{ borderRadius: 2, textTransform: 'none', fontWeight: 600, px: 2.5, boxShadow: 'none', bgcolor: "#0B6E4F"}}>{salvando ? "A guardar..." : "Guardar"}</Button>
             </div>
          </Box>
         </Paper>

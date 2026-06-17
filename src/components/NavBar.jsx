@@ -14,9 +14,25 @@ import Divider from "@mui/material/Divider";
 import NotificationsOutlinedIcon from "@mui/icons-material/NotificationsOutlined";
 import Avatar from "@mui/material/Avatar";
 
+
+// Dados fictícios baseados na imagem para os papéis (esquerda)
+const initialRoles = [
+  { id: "dash", name: "Análise Fiscal e Retenções" },
+  { id: "fatur", name: "Facturação" },
+  { id: "invent", name: "Inventário" },
+  { id: "client", name: "Clientes" },
+  { id: "fornec", name: "Fornecedores" },
+  { id: "gestUser", name: "Usuários" },
+  { id: "perm", name: "Permissões de Usuários" },
+  { id: "fich", name: "Ficheiro SAF-T" },
+  { id: "relat", name: "Relatórios de Imposto" },
+  { id: "config", name: "Configurações da Empresa" },
+];
+
 export default function NavBar() {
+  
   return (
-    <Box sx={{ flexGrow: 1, position: "fixed", width: "100vw"}}>
+    <Box sx={{ flexGrow: 1, position: "fixed", width: "100vw" }}>
       <AppBar position="static">
         <Toolbar
           style={{
@@ -27,7 +43,16 @@ export default function NavBar() {
           }}
         >
           <Box sx={{ color: "black", marginLeft: "50px" }}>
-            {/**Campo reservado para os nomes de cada elemento do SideBar */}
+            <Typography
+              variant="subtitle1"
+              sx={{
+                fontWeight: 700,
+                color: "#083927",
+                display: "inline",
+              }}
+            >
+              {initialRoles.find((r) => r.id === top)?.name}
+            </Typography>
           </Box>
           <Box>
             <List sx={{ display: "flex" }}>

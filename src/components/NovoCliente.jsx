@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { clientesApi } from "../api";
 import {
   Box,
   TextField,
@@ -24,7 +26,32 @@ import NavBar from "./NavBar";
 import SideBar from "./SideBar";
 
 const NovoCliente = () => {
+  const navigate = useNavigate();
   const [tipoCliente, setTipoCliente] = useState("B2B");
+  const [form, setForm] = useState({ nome: "", nif: "", email: "", telefone: "" });
+  const [erro, setErro] = useState("");
+  const [salvando, setSalvando] = useState(false);
+
+  const handleSalvar = async () => {
+    setErro("");
+    setSalvando(true);
+    try {
+      await clientesApi.criar({
+        nome: form.nome,
+        nif: form.nif,
+        email: form.email,
+        telefone: form.telefone,
+        saldo: 0,
+        empresa: tipoCliente === "B2B" ? "Empresa" : "Particular",
+        ativo: true,
+      });
+      navigate("/clientes");
+    } catch (e) {
+      setErro(e.message);
+    } finally {
+      setSalvando(false);
+    }
+  };
 
   return (
     <div>
@@ -49,11 +76,11 @@ const NovoCliente = () => {
             <Box sx={{ mb: 4 }}>
               <Typography
                 variant="h5"
-                sx={{ fontWeight: 700, color: "#1e293b" }}
+                sx={{ fontWeight: 800, color: '#111' }}
               >
                 Adicionar Novo Cliente
               </Typography>
-              <Typography variant="body2" sx={{ color: "#64748b", mt: 0.5 }}>
+              <Typography  variant="caption" color="textSecondary" sx={{ color: "#64748b", mt: 0.5 }}>
                 Preencha os dados abaixo para registar um novo cliente no
                 sistema.
               </Typography>
@@ -111,25 +138,29 @@ const NovoCliente = () => {
               />
               <Grid container spacing={3} sx={{ mb: 5 }}>
                 <Grid item xs={12}>
-                  <Label>Nome Completo *</Label>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>Nome Completo *</Typography>
                   <TextField
                     fullWidth
+                    value={form.nome}
+                    onChange={(e) => setForm({ ...form, nome: e.target.value })}
                     placeholder="Ex: João Manuel António"
                     size="small"
                     sx={{width:"20rem"}}
                   />
                 </Grid>
                 <Grid item xs={12} md={6}>
-                  <Label>NIF / N.º de Identificação *</Label>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>NIF / N.º de Identificação *</Typography>
                   <TextField
                     fullWidth
+                    value={form.nif}
+                    onChange={(e) => setForm({ ...form, nif: e.target.value })}
                     placeholder="Ex: 000000000LA000"
                     size="small"
                     sx={{width:"20rem"}}
                   />
                 </Grid>
                 <Grid item xs={12} md={6}>
-                  <Label>Código de Cliente</Label>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>Código de Cliente</Typography>
                   <TextField
                     fullWidth
                     placeholder="C-000257 (Gerado automaticamente)"
@@ -147,9 +178,11 @@ const NovoCliente = () => {
               />
               <Grid container spacing={3} sx={{ mb: 5 }}>
                 <Grid item xs={12} md={6}>
-                  <Label>Email *</Label>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>Email *</Typography>
                   <TextField
                     fullWidth
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
                     placeholder="Ex: contacto@cliente.com"
                     size="small"
                     sx={{width:"17rem"}}
@@ -159,12 +192,14 @@ const NovoCliente = () => {
                   <Label>Telefone / Telemóvel</Label>
                   <TextField
                     fullWidth
+                    value={form.telefone}
+                    onChange={(e) => setForm({ ...form, telefone: e.target.value })}
                     placeholder="Ex: +244 900 000 000"
                     size="small"
                   />
                 </Grid>
                 <Grid item xs={12}>
-                  <Label>Morada Completa</Label>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>Morada Completa</Typography>
                   <TextField
                     fullWidth
                     placeholder="Rua, Bairro, Edifício..."
@@ -173,7 +208,7 @@ const NovoCliente = () => {
                   />
                 </Grid>
                 <Grid item xs={12} md={6}>
-                  <Label>Cidade / Província *</Label>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>Cidade / Província *</Typography>
                   <TextField
                     select
                     fullWidth
@@ -197,7 +232,7 @@ const NovoCliente = () => {
                   </TextField>
                 </Grid>
                 <Grid item xs={12} md={6}>
-                  <Label>País *</Label>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>País *</Typography>
                   <TextField
                     select
                     fullWidth
@@ -220,7 +255,7 @@ const NovoCliente = () => {
               />
               <Grid container spacing={3} sx={{display:"flex",justifyContent:"space-between"}}>
                 <Grid item xs={12} md={6}>
-                  <Label>Regime de IVA</Label>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>Regime de IVA</Typography>
                   <TextField
                     select
                     fullWidth
@@ -234,7 +269,7 @@ const NovoCliente = () => {
                   </TextField>
                 </Grid>
                 <Grid item xs={12} md={6}>
-                  <Label>Desconto Comercial Padrão (%)</Label>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>Desconto Comercial Padrão (%)</Typography>
                   <TextField
                     fullWidth
                     type="number"
@@ -243,7 +278,7 @@ const NovoCliente = () => {
                   />
                 </Grid>
                 <Grid item xs={12}>
-                  <Label>Motivo de Isenção (Caso aplicável)</Label>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>Motivo de Isenção (Caso aplicável)</Typography>
                   <TextField
                     select
                     defaultValue=""
@@ -261,7 +296,7 @@ const NovoCliente = () => {
               <br/>
               <Grid container spacing={3}>
                 <Grid item xs={12} sx={{ width: "60vw" }}>
-                  <Label>Observações Internas</Label>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#0F172A', mb: 1, display: 'block' }}>Observações Internas</Typography>
                   <TextField
                     sx={{width:"62rem"}}
                     multiline
@@ -270,6 +305,9 @@ const NovoCliente = () => {
                   />
                 </Grid>
               </Grid>
+              {erro && (
+                <Typography color="error" sx={{ mt: 2 }}>{erro}</Typography>
+              )}
               <Box
                 sx={{
                   marginTop: "20px",
@@ -281,16 +319,17 @@ const NovoCliente = () => {
                 <div></div>
                 <Box sx={{display:"flex",gap:3,ml:"47.5rem"}}>
                   <Button
-                    variant=""
-                    sx={{ background: "#0B6E4F", color: "#fff" }}
+                    onClick={() => navigate("/clientes")}
+                    sx={{ background: "#0B6E4F", color: "#fff" ,textTransform:"none" }}
                   >
                     Cancelar
                   </Button>
                   <Button
-                    variant=""
-                    sx={{ background: "#0B6E4F", color: "#fff" }}
+                    onClick={handleSalvar}
+                    disabled={salvando}
+                    sx={{ background: "#0B6E4F", color: "#fff",textTransform:"none" }}
                   >
-                    Guardar
+                    {salvando ? "A guardar..." : "Guardar"}
                   </Button>
                 </Box>
               </Box>

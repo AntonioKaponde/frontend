@@ -28,10 +28,10 @@ export default function Clientes() {
         <Box component={"main"} sx={{ flexGrow: "1", margin: "70px 0" }}>
           <Box component={"div"} sx={{ display: "flex",m:"20px 0" }}>
             <Box sx={{ m: "20px 0 20px 0" }}>
-              <Typography variant="h4" fontWeight={"bold"}>
+              <Typography variant="h6" sx={{ fontWeight: 800, color: '#111' }}>
                 Gestão de Clientes
               </Typography>
-              <Typography variant="subTitle1">
+              <Typography variant="caption" color="textSecondary">
                 <Typography>
                   Faça a gestão dos seus clientes empresariais e particulares
                 </Typography>
@@ -49,6 +49,10 @@ export default function Clientes() {
                   width: "215px",
                   height: "40px",
                   marginLeft: "120px",
+              
+                  fontWeight: 600,
+                   borderRadius: 2,
+                   textTransform: 'none'
                 }}
               >
                 Exportar PDF
@@ -61,6 +65,10 @@ export default function Clientes() {
                   background: "#0B6E4F",
                   width: "215px",
                   height: "40px",
+                  boxShadow: 'none',
+                  fontWeight: 600,
+                   borderRadius: 2,
+                   textTransform: 'none'
                 }}
               >
                 <Link underline="none" color="inherit" href="/novoCliente">
